@@ -1,0 +1,5 @@
+name: "ai_product_teardown_video"
+title: "AI Product Teardown Video"
+description: "Turn one AI product teardown copy plus its page images into the user's fixed 75 second 16:9 video with narration, subtitles, white cover and dated package. Use when the user sends teardown copy or images for the daily AI product series."
+category: "Creation"
+include_in_prompt: true
