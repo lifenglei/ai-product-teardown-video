@@ -87,10 +87,16 @@ def main():
             cf = font(BOLD, cf.size - 2); tw = d.textlength(s["chip"], font=cf)
         d.rounded_rectangle([x, y, x+tw+48, y+64], radius=32, fill=accent)
         d.text((x+24, y+14), s["chip"], font=cf, fill=theme.get("chip_text", (255, 255, 255)))
-        bar_y = H - 36
-        d.rounded_rectangle([x, bar_y, 1180, bar_y+7], radius=3, fill=(255, 255, 255, 55))
-        d.rounded_rectangle([x, bar_y, x + int(1070 * idx / n), bar_y+7], radius=3, fill=accent)
-        d.text((1210, bar_y-16), f"{idx} / {n}", font=font(BOLD, 30), fill=MUTED)
+        # centered segmented page indicator, clear of player timeline
+        total_w, gap = 1120, 14
+        seg_w = (total_w - gap * (n - 1)) // n
+        bx = (W - total_w) // 2; bar_y = H - 56
+        for k in range(n):
+            sx = bx + k * (seg_w + gap)
+            fill = accent if k < idx else (255, 255, 255, 60)
+            d.rounded_rectangle([sx, bar_y, sx + seg_w, bar_y + 8], radius=4, fill=fill)
+        cnt = f"{idx} / {n}"; cf2 = font(BOLD, 28)
+        d.text(((W - d.textlength(cnt, font=cf2)) / 2, bar_y - 42), cnt, font=cf2, fill=MUTED)
         slide.save(f"{work}/slides/slide_bg{idx}.png")
         full = slide.convert("RGBA")
         full.paste(material, (px - pad, py - pad), material)
@@ -106,7 +112,7 @@ def main():
     lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080",
              "WrapStyle: 0", "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-             "Style: Default,Noto Sans CJK SC,60,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,1,2,40,40,58,1",
+             "Style: Default,Noto Sans CJK SC,60,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,1,2,40,40,118,1",
              "", "[Events]",
              "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     start = 0.0

@@ -40,7 +40,7 @@
 
 - Upscale the crop to fit a 560 by 780 box, round its corners, and disclose that a small source crop looks soft when that is visible.
 
-- Put the section label, a two line title, two short support lines, and one accent chip on the left, with a progress bar and segment count at the bottom.
+- Put the section label, a two line title, two short support lines, and one accent chip on the left, with a centered segmented page indicator at the bottom: one segment per page, filled in the accent color up to the current page, the page count centered above it, all clear of the subtitles and the player timeline.
 
 - Animate each segment gently so the static slides do not tire the viewer: the right side material fades in over about half a second while sliding in slightly from the right, and the whole frame fades in briefly at each segment start.
 
