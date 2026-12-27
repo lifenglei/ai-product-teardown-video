@@ -26,7 +26,7 @@
 
 - Synthesize each segment separately with `/opt/hatch/bin/tts` in Chinese at speed 140, using the fixed voice from the IF Drama episode of 2026-12-15, which the user confirmed and asked to keep using.
 
-- Voice: `avocado_v2:vdc_31875`, language `zh`, speed 140. A sample generated with exactly these settings is in `assets/voice-sample.mp3`. Reproduce with: `/opt/hatch/bin/tts --text "<segment text>" --voice avocado_v2:vdc_31875 --language zh --speed 140 --output <absolute path>.mp3`.
+- Voice: `avocado_v2:vdc_31875`, language `zh`, speed 140. A sample generated with exactly these settings is stored base64-encoded in `assets/voice-sample.mp3.b64.txt` (the push channel is text only); decode it with `base64 -d assets/voice-sample.mp3.b64.txt > assets/voice-sample.mp3`. Reproduce with: `/opt/hatch/bin/tts --text "<segment text>" --voice avocado_v2:vdc_31875 --language zh --speed 140 --output <absolute path>.mp3`.
 
 - If this voice is unavailable in another environment, match the sample: a clear, energetic young male Chinese narration voice, plain spoken delivery, no announcer tone. Keep the same voice across every episode and every segment.
 
