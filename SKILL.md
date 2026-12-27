@@ -12,11 +12,13 @@
 
 - Split the story into 7 segments in this order: hook, product overview, pain point, core features, competitor comparison, summary, call to action.
 
-- Keep the whole narration near 480 Chinese characters so the finished video lands near 75 seconds at the fixed voice speed.
+- Keep the whole narration near 470 Chinese characters so the finished video lands near 75 seconds at the fixed voice speed.
 
 - Write numbers as Chinese words in the narration, such as a 4.7 rating spoken as the Chinese words for four point seven.
 
 - Keep sensitive figures such as competitor revenue out of the narration and subtitles, and use a safe phrasing such as some ran fast and some never took off.
+
+- Do not speak competitor or partner brand names; replace them with functional descriptions, and note this in the delivery message.
 
 - Add nothing the copy and images do not support, and keep the spoken tone plain and direct.
 
@@ -26,7 +28,9 @@
 
 - Measure every segment with ffprobe and check the total before rendering.
 
-- Trim or extend the narration text when the total is far from 75 seconds, and keep the voice and speed unchanged.
+- Trim or extend the narration text when the total is far from 75 seconds, and keep the voice and speed unchanged. TTS pace varies between runs, so always trust the measured total.
+
+- The TTS tool does not overwrite an existing output file and silently produces nothing for relative output paths: always use absolute output paths, delete the old file before regenerating a segment, and verify the new duration actually changed.
 
 ## Build the picture and subtitles
 
@@ -52,7 +56,7 @@
 
 - Run `~/workspace/custom-skills/ai_product_teardown_video/scripts/build_video.py` with a config JSON that lists each segment image, crop box, texts, audio file, and subtitle chunks, and pass the render flag for the final file.
 
-- Extract one frame per segment after rendering, look at the contact sheet, and fix small images, overlaps, or wrong text before delivery.
+- Extract one frame per segment after rendering, look at the contact sheet, and fix small images, overlaps, wrong text, swapped segment images, or font glyph defects before delivery.
 
 - Report the measured duration, resolution, and file size from ffprobe, and never claim a duration you did not measure.
 
@@ -70,17 +74,36 @@
 
 - Run `~/workspace/custom-skills/ai_product_teardown_video/scripts/make_cover.py` with the product name, summary, icon image, and output path, and view the result before delivery.
 
+
+## Make the Bilibili and YouTube cover
+
+- Every episode also gets one viral thumbnail image used for both platforms: Bilibili at 1600 by 900 and YouTube as the same image at 1280 by 720.
+
+- Generate a dark cinematic background scene around the episode theme and category, such as a concert stage for a music app, a car interior at night for a car tool, a film strip neon city for AI video, or a desk workflow for a productivity tool.
+
+- Put a two line giant hook on the left, line one white and line two bright yellow, both extra bold with a thick black outline and glow. Distill the hook from the copy; do not repeat the video title.
+
+- Add a small product name label pill at the top left, the user white jacket persona cutout on the right with a bright yellow outline pointing at the product, and a glowing phone result screenshot from the user material in the center left.
+
+- Keep the complete label, hook text, and face inside the center 4:3 safe zone from x 200 to x 1400, and verify with an actual center crop preview before delivery.
+
+- Image models often ignore the safe zone inset and can misspell the product label. Check the crop and spelling, edit to fix, and if text still bleeds past the safe zone, deterministically shrink the whole image to about 80 percent and paste it centered on a blurred, darkened, enlarged copy of itself, then crop check again.
+
+- Persona photos are private cover assets: use them only for covers the user asks for, never package or share the originals, and default to the white jacket persona. This persona is for the teardown lineup; on story or emotion led covers outside the series, leave the user out unless he asks to appear.
+
 ## Package and deliver
 
-- Name the package folder with the letter B plus the month and day, such as B1215 for December 15.
+- Name the package folder with the letter B plus the month and day, such as B1215 for December 15. A second episode on the same day takes a product suffix, such as B1219-Muse, and never overwrites the first.
 
-- Put only three things in the folder: the video, the 16:9 cover, and the publishing copy.
+- Put five things in the folder: the video, the white 16:9 cover, the YouTube cover, the Bilibili cover, and the publishing copy. Name them with the package prefix, for example B1227-CarDash拆解-73s.mp4 with the measured seconds, B1227-封面16x9.png, B1227-YouTube封面.png, B1227-B站封面.png, and B1227-发布文案.md.
 
 - Leave the original page images out of the package.
 
 - Zip the folder and attach the zip in chat, since the cloud workspace cannot write to the user Mac desktop folder for Xiaohongshu material.
 
-- Tell the user to unzip and drag the folder into that desktop folder, and name the recommended title when the copy provides one.
+- Verify the zip contents with a listing before delivery. Tell the user to unzip and drag the folder into that desktop folder, and name the recommended title when the copy provides one.
+
+- Add one row per delivered episode to the teardown ledger automatically, and update the dragged and published columns only when the user reports them; never assume either state.
 
 - Offer a segment level redo by segment number when the user wants a wording or voice change, and rebuild only that segment before rejoining.
 
